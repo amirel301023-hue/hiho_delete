@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" id="htmlTag">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>حذف الحساب - Hiho Arabi</title>
+    <title id="pageTitle">حذف الحساب - Hiho Arabi</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -24,6 +24,21 @@
             max-width: 500px;
             width: 100%;
         }
+        .lang-switcher {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+        html[dir="rtl"] .lang-switcher {
+            text-align: right;
+        }
+        .lang-switcher select {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+            font-size: 14px;
+        }
         h1 {
             color: #e53935;
             font-size: 24px;
@@ -42,6 +57,10 @@
             margin-bottom: 20px;
             border-radius: 4px;
         }
+        html[dir="ltr"] .steps {
+            border-right: none;
+            border-left: 4px solid #e53935;
+        }
         .form-group {
             margin-bottom: 15px;
         }
@@ -49,6 +68,7 @@
             display: block;
             margin-bottom: 5px;
             font-weight: bold;
+            text-align: start;
         }
         input[type="text"] {
             width: 100%;
@@ -92,45 +112,122 @@
 </head>
 <body>
     <div class="container">
-        <h1>حذف حساب Hiho Arabi</h1>
-        <p>نأسف لرؤيتك تغادرنا. يمكنك حذف حسابك نهائياً وبشكل كامل إما من داخل تطبيق Hiho Arabi مباشرةً أو عبر هذا النموذج إذا لم تعد تمتلك إمكانية الوصول للتطبيق.</p>
+        <div class="lang-switcher">
+            <select id="langSelect" onchange="changeLanguage(this.value)">
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+                <option value="pt">Português</option>
+            </select>
+        </div>
+
+        <h1 id="mainHeading">حذف حساب Hiho Arabi</h1>
+        <p id="descText">نأسف لرؤيتك تغادرنا. يمكنك حذف حسابك نهائياً وبشكل كامل إما من داخل تطبيق Hiho Arabi مباشرةً أو عبر هذا النموذج إذا لم تعد تمتلك إمكانية الوصول للتطبيق.</p>
         
         <div class="steps">
-            <strong>طريقة الحذف من داخل التطبيق:</strong>
-            <p style="margin: 5px 0 0 0;">افتح التطبيق > الإعدادات (Settings) > حذف الحساب (Delete Account) > تأكيد.</p>
+            <strong id="stepTitle">طريقة الحذف من داخل التطبيق:</strong>
+            <p id="stepDesc" style="margin: 5px 0 0 0;">افتح التطبيق > الإعدادات (Settings) > حذف الحساب (Delete Account) > تأكيد.</p>
         </div>
 
         <div id="formContainer">
             <form id="deleteForm" onsubmit="handleDelete(event)">
                 <div class="form-group">
-                    <label for="identifier">البريد الإلكتروني أو معرف المستخدم (Hiho ID):</label>
+                    <label id="labelIdentifier" for="identifier">البريد الإلكتروني أو معرف المستخدم (Hiho ID):</label>
                     <input type="text" id="identifier" required placeholder="example@domain.com أو Hiho ID">
                 </div>
                 <div class="form-group">
-                    <label for="reason">سبب الحذف (اختياري):</label>
+                    <label id="labelReason" for="reason">سبب الحذف (اختياري):</label>
                     <input type="text" id="reason" placeholder="أخبرنا عن السبب لنتحسن...">
                 </div>
-                <button type="submit">إرسال طلب الحذف النهائي</button>
+                <button type="submit" id="submitBtn">إرسال طلب الحذف النهائي</button>
             </form>
         </div>
 
         <div id="successMessage" class="success-msg">
-            تم استلام طلبك بنجاح! سيتم حذف حسابك وجميع بياناتك المرتبطة نهائياً خلال 48 ساعة.
+            <span id="successText">تم استلام طلبك بنجاح! سيتم حذف حسابك وجميع بياناتك المرتبطة نهائياً خلال 48 ساعة.</span>
         </div>
 
         <div class="footer">
-            <p>&copy; 2026 Hiho Arabi. جميع الحقوق محفوظة.</p>
-            <p>للدعم الفني: <a href="mailto:amirel301023@gmail.com">amirel301023@gmail.com</a></p>
+            <p>&copy; 2026 Hiho Arabi. All rights reserved.</p>
+            <p>للدعم الفني / Support: <a href="mailto:amirel301023@gmail.com">amirel301023@gmail.com</a></p>
         </div>
     </div>
 
     <script>
-        function handleDelete(event) {
-            event.preventDefault();
-            // يمكنك ربط هذه الدالة بقاعدة بيانات Supabase أو إرسال الطلب لبريدك الإلكتروني
-            document.getElementById('formContainer').style.display = 'none';
-            document.getElementById('successMessage').style.display = 'block';
+        const translations = {
+            ar: {
+                dir: "rtl",
+                title: "حذف الحساب - Hiho Arabi",
+                heading: "حذف حساب Hiho Arabi",
+                desc: "نأسف لرؤيتك تغادرنا. يمكنك حذف حسابك نهائياً وبشكل كامل إما من داخل تطبيق Hiho Arabi مباشرةً أو عبر هذا النموذج إذا لم تعد تمتلك إمكانية الوصول للتطبيق.",
+                stepTitle: "طريقة الحذف من داخل التطبيق:",
+                stepDesc: "افتح التطبيق > الإعدادات (Settings) > حذف الحساب (Delete Account) > تأكيد.",
+                labelIdentifier: "البريد الإلكتروني أو معرف المستخدم (Hiho ID):",
+                placeholderIdentifier: "example@domain.com أو Hiho ID",
+                labelReason: "سبب الحذف (اختياري):",
+                placeholderReason: "أخبرنا عن السبب لنتحسن...",
+                submitBtn: "إرسال طلب الحذف النهائي",
+                successText: "تم استلام طلبك بنجاح! سيتم حذف حسابك وجميع بياناتك المرتبطة نهائياً خلال 48 ساعة."
+            },
+            en: {
+                dir: "ltr",
+                title: "Delete Account - Hiho Arabi",
+                heading: "Delete Hiho Arabi Account",
+                desc: "We are sorry to see you go. You can permanently delete your account directly inside the Hiho Arabi app or through this form if you no longer have access to the app.",
+                stepTitle: "How to delete from inside the app:",
+                stepDesc: "Open App > Settings > Delete Account > Confirm.",
+                labelIdentifier: "Email Address or User ID (Hiho ID):",
+                placeholderIdentifier: "example@domain.com or Hiho ID",
+                labelReason: "Reason for deletion (Optional):",
+                placeholderReason: "Tell us why...",
+                submitBtn: "Submit Deletion Request",
+                successText: "Your request has been received successfully! Your account and associated data will be permanently deleted within 48 hours."
+            },
+            pt: {
+                dir: "ltr",
+                title: "Excluir Conta - Hiho Arabi",
+                heading: "Excluir Conta Hiho Arabi",
+                desc: "Lamentamos ver você partir. Você pode excluir sua conta permanentemente diretamente no aplicativo Hiho Arabi ou através deste formulário se não tiver mais acesso ao aplicativo.",
+                stepTitle: "Como excluir dentro do aplicativo:",
+                stepDesc: "Abra o App > Configurações > Excluir Conta > Confirmar.",
+                labelIdentifier: "E-mail ou ID de Usuário (Hiho ID):",
+                placeholderIdentifier: "exemplo@domain.com ou Hiho ID",
+                labelReason: "Motivo da exclusão (Opcional):",
+                placeholderReason: "Diga-nos o motivo...",
+                submitBtn: "Enviar Solicitação de Exclusão",
+                successText: "Sua solicitação foi recebida com sucesso! Sua conta e dados associados serão excluídos permanentemente em até 48 horas."
+            }
+        };
+
+        function changeLanguage(lang) {
+            const t = translations[lang] || translations.ar;
+            document.getElementById('htmlTag').setAttribute('dir', t.dir);
+            document.getElementById('htmlTag').setAttribute('lang', lang);
+            document.getElementById('pageTitle').innerText = t.title;
+            document.getElementById('mainHeading').innerText = t.heading;
+            document.getElementById('descText').innerText = t.desc;
+            document.getElementById('stepTitle').innerText = t.stepTitle;
+            document.getElementById('stepDesc').innerText = t.stepDesc;
+            document.getElementById('labelIdentifier').innerText = t.labelIdentifier;
+            document.getElementById('identifier').placeholder = t.placeholderIdentifier;
+            document.getElementById('labelReason').innerText = t.labelReason;
+            document.getElementById('reason').placeholder = t.placeholderReason;
+            document.getElementById('submitBtn').innerText = t.submitBtn;
+            document.getElementById('successText').innerText = t.successText;
+            localStorage.setItem('hiho_lang', lang);
         }
+
+        window.onload = function() {
+            // Auto detect browser language or use saved language
+            let savedLang = localStorage.getItem('hiho_lang');
+            if (!savedLang) {
+                const navLang = navigator.language || navigator.userLanguage;
+                if (navLang.startsWith('pt')) savedLang = 'pt';
+                else if (navLang.startsWith('en')) savedLang = 'en';
+                else savedLang = 'ar';
+            }
+            document.getElementById('langSelect').value = savedLang;
+            changeLanguage(savedLang);
+        };
     </script>
 </body>
 </html>
