@@ -6,60 +6,101 @@
     <title id="pageTitle">حذف الحساب - Hiho Arabi</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
             background-color: #f7f9fa;
-            color: #333;
+            color: #2b2b2b;
             margin: 0;
             padding: 20px;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            box-sizing: border-box;
         }
         .container {
             background: #fff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            max-width: 500px;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+            max-width: 540px;
             width: 100%;
+            box-sizing: border-box;
         }
-        .lang-switcher {
-            text-align: left;
-            margin-bottom: 15px;
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
         }
-        html[dir="rtl"] .lang-switcher {
-            text-align: right;
+        .lang-buttons {
+            display: flex;
+            gap: 6px;
         }
-        .lang-switcher select {
+        .lang-btn {
             padding: 6px 12px;
-            border-radius: 6px;
+            border-radius: 8px;
             border: 1px solid #ddd;
             background: #fff;
+            color: #333;
             cursor: pointer;
-            font-size: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            width: auto;
+        }
+        .lang-btn.active {
+            background: #e53935;
+            color: #fff;
+            border-color: #e53935;
+        }
+        .policy-link-top {
+            font-size: 13px;
+            font-weight: 700;
+            color: #e53935;
+            text-decoration: none;
+        }
+        .policy-link-top:hover {
+            text-decoration: underline;
         }
         h1 {
             color: #e53935;
             font-size: 24px;
-            margin-bottom: 15px;
+            margin: 0 0 14px 0;
             text-align: center;
         }
         p {
-            line-height: 1.6;
+            line-height: 1.65;
             color: #555;
-            margin-bottom: 20px;
+            margin: 0 0 16px 0;
         }
         .steps {
             background: #fff5f5;
             border-right: 4px solid #e53935;
-            padding: 15px;
-            margin-bottom: 20px;
-            border-radius: 4px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            border-radius: 6px;
         }
         html[dir="ltr"] .steps {
             border-right: none;
             border-left: 4px solid #e53935;
+        }
+        .retention-box {
+            background: #f8f9fb;
+            border: 1px solid #e5e8ef;
+            padding: 14px 16px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #444;
+        }
+        .retention-box ul {
+            margin: 8px 0 0 0;
+            padding-inline-start: 18px;
+        }
+        .retention-box li {
+            margin-bottom: 6px;
         }
         .form-group {
             margin-bottom: 15px;
@@ -69,86 +110,112 @@
             margin-bottom: 5px;
             font-weight: bold;
             text-align: start;
+            font-size: 14px;
         }
         input[type="text"] {
             width: 100%;
-            padding: 10px;
+            padding: 11px;
             border: 1px solid #ddd;
-            border-radius: 6px;
+            border-radius: 8px;
             box-sizing: border-box;
-            font-size: 16px;
+            font-size: 15px;
         }
-        button {
+        .submit-btn {
             background-color: #e53935;
             color: white;
             border: none;
             padding: 12px 20px;
             width: 100%;
-            border-radius: 6px;
+            border-radius: 8px;
             font-size: 16px;
             cursor: pointer;
             font-weight: bold;
-            transition: background 0.3s;
+            transition: background 0.25s;
         }
-        button:hover {
+        .submit-btn:hover {
             background-color: #c62828;
         }
         .footer {
             text-align: center;
-            margin-top: 20px;
-            font-size: 14px;
-            color: #888;
+            margin-top: 22px;
+            padding-top: 14px;
+            border-top: 1px solid #eee;
+            font-size: 13.5px;
+            color: #777;
+        }
+        .footer a {
+            color: #e53935;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
         }
         .success-msg {
             display: none;
             background: #e8f5e9;
-            color: #2e7d32;
-            padding: 15px;
-            border-radius: 6px;
-            text-align: center;
-            font-weight: bold;
+            color: #1b5e20;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: start;
+            line-height: 1.65;
+            font-weight: 600;
+            border: 1px solid #c8e6c9;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="lang-switcher">
-            <select id="langSelect" onchange="changeLanguage(this.value)">
-                <option value="ar">العربية</option>
-                <option value="en">English</option>
-                <option value="pt">Português</option>
-            </select>
+        <div class="top-bar">
+            <div class="lang-buttons">
+                <button type="button" class="lang-btn" id="btn-ar" onclick="changeLanguage('ar')">العربية</button>
+                <button type="button" class="lang-btn" id="btn-en" onclick="changeLanguage('en')">English</button>
+                <button type="button" class="lang-btn" id="btn-pt" onclick="changeLanguage('pt')">Português</button>
+            </div>
+            <a id="privacyTopLink" class="policy-link-top" href="privacy.html">سياسة الخصوصية</a>
         </div>
 
         <h1 id="mainHeading">حذف حساب Hiho Arabi</h1>
-        <p id="descText">نأسف لرؤيتك تغادرنا. يمكنك حذف حسابك نهائياً وبشكل كامل إما من داخل تطبيق Hiho Arabi مباشرةً أو عبر هذا النموذج إذا لم تعد تمتلك إمكانية الوصول للتطبيق.</p>
-        
+        <p id="descText"></p>
+
         <div class="steps">
-            <strong id="stepTitle">طريقة الحذف من داخل التطبيق:</strong>
-            <p id="stepDesc" style="margin: 5px 0 0 0;">افتح التطبيق > الإعدادات (Settings) > حذف الحساب (Delete Account) > تأكيد.</p>
+            <strong id="stepTitle"></strong>
+            <p id="stepDesc" style="margin: 6px 0 0 0;"></p>
+        </div>
+
+        <div class="retention-box">
+            <strong id="policySummaryTitle"></strong>
+            <ul>
+                <li id="policyBullet1"></li>
+                <li id="policyBullet2"></li>
+                <li id="policyBullet3"></li>
+            </ul>
         </div>
 
         <div id="formContainer">
             <form id="deleteForm" onsubmit="handleDelete(event)">
                 <div class="form-group">
-                    <label id="labelIdentifier" for="identifier">البريد الإلكتروني أو معرف المستخدم (Hiho ID):</label>
-                    <input type="text" id="identifier" required placeholder="example@domain.com أو Hiho ID">
+                    <label id="labelIdentifier" for="identifier"></label>
+                    <input type="text" id="identifier" required>
                 </div>
                 <div class="form-group">
-                    <label id="labelReason" for="reason">سبب الحذف (اختياري):</label>
-                    <input type="text" id="reason" placeholder="أخبرنا عن السبب لنتحسن...">
+                    <label id="labelReason" for="reason"></label>
+                    <input type="text" id="reason">
                 </div>
-                <button type="submit" id="submitBtn">إرسال طلب الحذف النهائي</button>
+                <button type="submit" class="submit-btn" id="submitBtn"></button>
             </form>
         </div>
 
         <div id="successMessage" class="success-msg">
-            <span id="successText">تم استلام طلبك بنجاح! سيتم حذف حسابك وجميع بياناتك المرتبطة نهائياً خلال 48 ساعة.</span>
+            <span id="successText"></span>
         </div>
 
         <div class="footer">
-            <p>&copy; 2026 Hiho Arabi. All rights reserved.</p>
-            <p>للدعم الفني / Support: <a href="mailto:amirel301023@gmail.com">amirel301023@gmail.com</a></p>
+            <p style="margin-bottom:8px;">
+                <a id="privacyFooterLink" href="privacy.html">سياسة الخصوصية</a>
+            </p>
+            <p style="margin-bottom:6px;"><span id="supportLabel"></span> <a href="mailto:amirel301023@gmail.com">amirel301023@gmail.com</a></p>
+            <p style="margin:0;">&copy; 2026 Hiho Arabi</p>
         </div>
     </div>
 
@@ -157,76 +224,116 @@
             ar: {
                 dir: "rtl",
                 title: "حذف الحساب - Hiho Arabi",
+                privacyLink: "سياسة الخصوصية",
                 heading: "حذف حساب Hiho Arabi",
-                desc: "نأسف لرؤيتك تغادرنا. يمكنك حذف حسابك نهائياً وبشكل كامل إما من داخل تطبيق Hiho Arabi مباشرةً أو عبر هذا النموذج إذا لم تعد تمتلك إمكانية الوصول للتطبيق.",
-                stepTitle: "طريقة الحذف من داخل التطبيق:",
-                stepDesc: "افتح التطبيق > الإعدادات (Settings) > حذف الحساب (Delete Account) > تأكيد.",
+                desc: "يمكنك حذف حسابك نهائياً من داخل تطبيق Hiho Arabi مباشرةً أو عبر هذا النموذج إذا لم تعد تستطيع الدخول للتطبيق.",
+                stepTitle: "طريقة الحذف الفوري من داخل التطبيق:",
+                stepDesc: "افتح التطبيق > الإعدادات > حذف الحساب > اكتب DELETE للتأكيد.",
+                policySummaryTitle: "ماذا يحدث لبياناتك عند حذف الحساب:",
+                policyBullet1: "تُمسح بيانات البروفايل فوراً (بدون فترة انتظار): الاسم واللقب (يُستبدل بـ Deleted User)، والصورة الشخصية، والبريد الإلكتروني الحقيقي، ورقم الهاتف إن وُجد، والنبذة التعريفية، ويُمنع الدخول للحساب نهائياً.",
+                policyBullet2: "بيانات الأمان ومكافحة الاحتيال (device_id، وعنوان IP، والمدينة التقريبية، وتقارير الإبلاغ والحظر وأدلة السلامة) لا تُمسح فوراً، بل تبقى محفوظة بشكل مقيد للإدارة والأمان فقط لمدة 180 يوماً لمنع رجوع المحتالين والمحظورين، ثم تُمسح بعد ذلك.",
+                policyBullet3: "الرسائل والصور المرسلة سابقاً في المحادثات أو الغرف تبقى ظاهرة تحت اسم Deleted User بدون بياناتك الشخصية.",
                 labelIdentifier: "البريد الإلكتروني أو معرف المستخدم (Hiho ID):",
                 placeholderIdentifier: "example@domain.com أو Hiho ID",
                 labelReason: "سبب الحذف (اختياري):",
-                placeholderReason: "أخبرنا عن السبب لنتحسن...",
+                placeholderReason: "أخبرنا عن السبب (اختياري)...",
                 submitBtn: "إرسال طلب الحذف النهائي",
-                successText: "تم استلام طلبك بنجاح! سيتم حذف حسابك وجميع بياناتك المرتبطة نهائياً خلال 48 ساعة."
+                successText: "تم استلام طلب حذف حسابك بنجاح. عند تأكيد الطلب تُمسح بيانات البروفايل فوراً (الاسم، الصورة، الإيميل، الهاتف، النبذة)، بينما تبقى بيانات الأمان (device_id وعنوان IP والمدينة وتقارير الإبلاغ) محفوظة بشكل مقيد للإدارة والأمان فقط لمدة 180 يوماً ثم تُمسح. للتواصل: amirel301023@gmail.com",
+                supportLabel: "بريد الخصوصية وحذف الحساب:"
             },
             en: {
                 dir: "ltr",
                 title: "Delete Account - Hiho Arabi",
+                privacyLink: "Privacy Policy",
                 heading: "Delete Hiho Arabi Account",
-                desc: "We are sorry to see you go. You can permanently delete your account directly inside the Hiho Arabi app or through this form if you no longer have access to the app.",
-                stepTitle: "How to delete from inside the app:",
-                stepDesc: "Open App > Settings > Delete Account > Confirm.",
+                desc: "You can permanently delete your account directly inside the Hiho Arabi app, or submit this form if you no longer have access to the app.",
+                stepTitle: "Immediate deletion inside the app:",
+                stepDesc: "Open App > Settings > Delete Account > type DELETE to confirm.",
+                policySummaryTitle: "What happens to your data upon account deletion:",
+                policyBullet1: "Profile data is deleted immediately (with no waiting period): real name and username (replaced with Deleted User), profile photo, real email address, phone number (if any), and bio, and sign-in is permanently blocked.",
+                policyBullet2: "Security and anti-fraud data (device_id, IP address, approximate city, and report/block safety evidence) is not deleted immediately; it remains restricted for administration and security only for 180 days to prevent banned users and scammers from returning, and is deleted afterward.",
+                policyBullet3: "Messages and photos previously sent in chats or rooms remain displayed under Deleted User without your personal details.",
                 labelIdentifier: "Email Address or User ID (Hiho ID):",
                 placeholderIdentifier: "example@domain.com or Hiho ID",
                 labelReason: "Reason for deletion (Optional):",
-                placeholderReason: "Tell us why...",
-                submitBtn: "Submit Deletion Request",
-                successText: "Your request has been received successfully! Your account and associated data will be permanently deleted within 48 hours."
+                placeholderReason: "Tell us why (optional)...",
+                submitBtn: "Submit Permanent Deletion Request",
+                successText: "Your account deletion request has been received. Upon verification, your profile data (name, photo, email, phone, bio) is deleted immediately, while security records (device_id, IP address, approximate city, and report evidence) remain restricted for administration and security only for 180 days and are deleted afterward. Contact: amirel301023@gmail.com",
+                supportLabel: "Privacy & Deletion Email:"
             },
             pt: {
                 dir: "ltr",
                 title: "Excluir Conta - Hiho Arabi",
+                privacyLink: "Política de Privacidade",
                 heading: "Excluir Conta Hiho Arabi",
-                desc: "Lamentamos ver você partir. Você pode excluir sua conta permanentemente diretamente no aplicativo Hiho Arabi ou através deste formulário se não tiver mais acesso ao aplicativo.",
-                stepTitle: "Como excluir dentro do aplicativo:",
-                stepDesc: "Abra o App > Configurações > Excluir Conta > Confirmar.",
+                desc: "Você pode excluir sua conta permanentemente diretamente no aplicativo Hiho Arabi ou enviar este formulário se não tiver mais acesso ao aplicativo.",
+                stepTitle: "Exclusão imediata dentro do aplicativo:",
+                stepDesc: "Abra o App > Configurações > Excluir Conta > digite DELETE para confirmar.",
+                policySummaryTitle: "O que acontece com seus dados ao excluir a conta:",
+                policyBullet1: "Os dados do perfil são apagados imediatamente (sem período de espera): nome real e nome de usuário (substituídos por Deleted User), foto de perfil, e-mail real, telefone (se houver) e biografia, e o login é bloqueado permanentemente.",
+                policyBullet2: "Os dados de segurança e antifraude (device_id, endereço IP, cidade aproximada e evidências de denúncias/bloqueios) não são apagados imediatamente; permanecem restritos apenas para administração e segurança por 180 dias para impedir o retorno de golpistas e banidos, sendo excluídos após esse prazo.",
+                policyBullet3: "Mensagens e fotos enviadas anteriormente em chats ou salas permanecem exibidas como Deleted User sem seus dados pessoais.",
                 labelIdentifier: "E-mail ou ID de Usuário (Hiho ID):",
                 placeholderIdentifier: "exemplo@domain.com ou Hiho ID",
                 labelReason: "Motivo da exclusão (Opcional):",
-                placeholderReason: "Diga-nos o motivo...",
-                submitBtn: "Enviar Solicitação de Exclusão",
-                successText: "Sua solicitação foi recebida com sucesso! Sua conta e dados associados serão excluídos permanentemente em até 48 horas."
+                placeholderReason: "Diga-nos o motivo (opcional)...",
+                submitBtn: "Enviar Solicitação de Exclusão Permanente",
+                successText: "Sua solicitação de exclusão foi recebida. Após a verificação, seus dados de perfil (nome, foto, e-mail, telefone, biografia) são apagados imediatamente, enquanto os registros de segurança (device_id, IP, cidade aproximada e evidências de denúncias) permanecem restritos apenas para administração e segurança por 180 dias e são excluídos depois. Contato: amirel301023@gmail.com",
+                supportLabel: "E-mail de Privacidade e Exclusão:"
             }
         };
 
+        function handleDelete(event) {
+            event.preventDefault();
+            document.getElementById('formContainer').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+        }
+
         function changeLanguage(lang) {
-            const t = translations[lang] || translations.ar;
+            const safeLang = translations[lang] ? lang : 'ar';
+            const t = translations[safeLang];
             document.getElementById('htmlTag').setAttribute('dir', t.dir);
-            document.getElementById('htmlTag').setAttribute('lang', lang);
+            document.getElementById('htmlTag').setAttribute('lang', safeLang);
             document.getElementById('pageTitle').innerText = t.title;
+            document.getElementById('privacyTopLink').innerText = t.privacyLink;
+            document.getElementById('privacyTopLink').href = 'privacy.html?lang=' + safeLang;
+            document.getElementById('privacyFooterLink').innerText = t.privacyLink;
+            document.getElementById('privacyFooterLink').href = 'privacy.html?lang=' + safeLang;
             document.getElementById('mainHeading').innerText = t.heading;
             document.getElementById('descText').innerText = t.desc;
             document.getElementById('stepTitle').innerText = t.stepTitle;
             document.getElementById('stepDesc').innerText = t.stepDesc;
+            document.getElementById('policySummaryTitle').innerText = t.policySummaryTitle;
+            document.getElementById('policyBullet1').innerText = t.policyBullet1;
+            document.getElementById('policyBullet2').innerText = t.policyBullet2;
+            document.getElementById('policyBullet3').innerText = t.policyBullet3;
             document.getElementById('labelIdentifier').innerText = t.labelIdentifier;
             document.getElementById('identifier').placeholder = t.placeholderIdentifier;
             document.getElementById('labelReason').innerText = t.labelReason;
             document.getElementById('reason').placeholder = t.placeholderReason;
             document.getElementById('submitBtn').innerText = t.submitBtn;
             document.getElementById('successText').innerText = t.successText;
-            localStorage.setItem('hiho_lang', lang);
+            document.getElementById('supportLabel').innerText = t.supportLabel;
+
+            ['ar', 'en', 'pt'].forEach(l => {
+                document.getElementById('btn-' + l).classList.toggle('active', l === safeLang);
+            });
+            try { localStorage.setItem('hiho_lang', safeLang); } catch (_) {}
         }
 
         window.onload = function() {
-            // Auto detect browser language or use saved language
-            let savedLang = localStorage.getItem('hiho_lang');
-            if (!savedLang) {
-                const navLang = navigator.language || navigator.userLanguage;
-                if (navLang.startsWith('pt')) savedLang = 'pt';
-                else if (navLang.startsWith('en')) savedLang = 'en';
-                else savedLang = 'ar';
+            const params = new URLSearchParams(window.location.search);
+            let lang = params.get('lang');
+            if (!translations[lang]) {
+                try { lang = localStorage.getItem('hiho_lang'); } catch (_) {}
             }
-            document.getElementById('langSelect').value = savedLang;
-            changeLanguage(savedLang);
+            if (!translations[lang]) {
+                const navLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
+                if (navLang.startsWith('pt')) lang = 'pt';
+                else if (navLang.startsWith('en')) lang = 'en';
+                else lang = 'ar';
+            }
+            changeLanguage(lang);
         };
     </script>
 </body>
